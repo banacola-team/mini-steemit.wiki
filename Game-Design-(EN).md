@@ -13,22 +13,25 @@
 ## Game Scene
 
 ### HUD
-* 游戏右上方显示玩家目前拥有的STEEM币数量；其数量增长快慢和玩家发post的数量、以及followers的增长快慢有关系；前提条件是至少发布一个帖子的情况下，才从0开始增长 Top right of the 
-* 游戏上方中央显示在“登录场景”中玩家输入的用户名，前面加一个“@”符号
-* followers表示有多少个粉丝subscribe了自己；其数量的增长快慢和玩家点击“Type/Post”按钮的速度有关系；点击的快，增长的快；前提条件是至少发布一个帖子的情况下，才从0开始增长
-* posts表示已经发布的帖子的数量；只有一篇帖子写完并且通过点击“Post”按钮正式发布了，才增长一篇
-* following表示我subscribe多少个其他人；这个数量随机增长就好了，没什么依赖关系
+* Top right of the scene is shown user's STEEM amount; The amount will be increased according to player's posting speed and followers increasing speed. The pre-condition is the player at least posts one "post", then the amount will be increased from 0.
+* Top middle of the scene is player's username with "@".
+* "followers" means how many fans subscribed; The amount will be increased according to the player's clicking speed of clicking the "Type/Post" button. The pre-condition is the player at least posts one article, then the amount will be increased from 0.
+* "posts" means the amount of posted posts; "one completed post" means one article is finished and "Post" button is clicked. 
+* "following" means how many other steemit users I've subscribed. Just random increasing and no dependency.
 
-### 游戏正式内容
-* 由“标题”，“正文”和“点击按钮”三个部分组成
+### Game Logic
+* Game Logic contains three parts: "Title", "Content" and "Type/Post" button
 
-#### 帖子标题和内容设定 
-* 帖子标题和内容由预定义的JSON文件组织好
-* 初步确定帖子标题和内容为一些和STEEMIT相关/BITCOIN相关的冷笑话
-* 帖子标题的长度不超过50个字符
-* 帖子内容的长度不超过280个字符
-* 玩家在帖子“撰写”状态情况下，点击“Type”按钮时自动显示JSON文件中的帖子标题和内容
-* JSON格式初步约定如下格式
+#### Title and Content
+* 帖Title and Content will be pre-defined in JSON file.
+* Title and Content will be set up with some jokes about STEEMIT/Blockchain/Bitcoin, etc.
+* Max length of Title is no more than 50 characters.
+* Max length of Content is no more than 280 characters.
+* When article is in "Editing" status, player clicks the "Type" button, then the Title and Content which are pre-defined in JSON will be shown one by one.
+* Title with Bold Font.
+* Content with Normal Font.
+* Typing speed is according to the speed of player's clicking "Type/Post" button.
+* JSON Format is as below: 
 
 ```json
 [
@@ -43,27 +46,15 @@
 ]
 ```
 
-#### 标题
-* 用加粗的字体显示
-* 输入速度和玩家点击“Type/Post”按钮的速度有关系
-* 玩家每点击一次按钮，输入一个单词，而不是一个字母
+#### "Type/Post" Button
+* "Type/Post" Button has two status, one is "Type", the other one is "Post".
+* If article is in "Editing" status, the button is shown "Type". 
+* If article is complete, the button is shown "Post".
+* If button is in status "Post", then once player click the button again, the article will be posted out - there should be an animation here, eg. an email icon flying to "posts" in "HUD", and the amount will be increased one for "posts".
+* Once the article is posted out, the button status will be change from "Post" to "Type" again.
 
-#### 正文
-* 用普通字体显示
-* 上述“标题”输入完毕后，则自动开始输入“正文”
-* 输入速度和玩家点击“Type/Post”按钮的速度有关系
-* 玩家每点击一次按钮，输入一个单词，而不是一个字母
-
-#### “点击按钮”
-* “点击按钮”有两个状态，一个是“Type”，一个是“Post”
-* 在一篇帖子未输入完毕的情况下，都是“Type”状态
-* 在一篇帖子输入完毕的情况下，变成“Post”状态
-* 在“Post”状态下，玩家如果继续点击一下，则表示帖子发出 - 这里有个帖子发出的小动画， 用一个小邮件的图标飞到“HUB显示内容”的posts地方，并数量增加1
-* 帖子发出后，“点击按钮”状态则再恢复为“Type”状态进入下一次撰写帖子的状态
-* 在发布了第一个帖子出去的条件下，后继再点击“点击按钮”，都会出现一个STEEM币的小图标并飞向“HUB显示内容”最右上角的STEEM币的地方；越到后面，出现的STEEM币的小图片数量越频繁和越多，给玩家一种赚钱很爽的感觉
-
-### 游戏结束对话框
-* 游戏时长3分钟
-* 时间达到3分钟后，直接在游戏场景上弹出“得到奖励”的对话框
-* 奖励为一个随机的游戏内置图标
-* 同时显示玩家在发了多少篇帖子的情况下获得了多少个STEEM币
+### Game Over Dialog
+* Max time of this game is no more than 3 minutes.
+* "Reward" Dialog will be prompted out when Game Over.
+* Reward is a random SPECIAL Badge.
+* Show how many STEEM the player earned and how many articles the player posted.
