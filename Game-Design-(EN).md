@@ -1,13 +1,13 @@
-# 游戏设计
+# Game Design
 
 ![mockup](https://i.imgur.com/Vf23RKt.jpg)
 
-## 主要场景
-* 登录场景：让玩家输入自己的用户名，长度不超过32位
-* 游戏场景: 正式游戏场景
+## Main Scene
+* Login Scene: Let user input username and max length is no more than 32 characters.
+* Game Scene: The Game logic scene.
 
-## 登录场景
-* Username: 后面接玩家自己输入的用户名，长度不超过32位；
+## Login Scene
+* Username: input username and max length is no more than 32 characters.
 * 不限制输入什么内容，反正是不会真的去登录或者有什么后台操作，只是个显示作用
 
 ## 游戏场景
