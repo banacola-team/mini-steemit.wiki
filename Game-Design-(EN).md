@@ -8,12 +8,12 @@
 
 ## Login Scene
 * Username: input username and max length is no more than 32 characters.
-* 不限制输入什么内容，反正是不会真的去登录或者有什么后台操作，只是个显示作用
+* As the username is just shown locally but not sent to steemit, so no content limitation or special characters checking for the "username" here.
 
-## 游戏场景
+## Game Scene
 
-### HUB显示内容
-* 游戏右上方显示玩家目前拥有的STEEM币数量；其数量增长快慢和玩家发post的数量、以及followers的增长快慢有关系；前提条件是至少发布一个帖子的情况下，才从0开始增长
+### HUD
+* 游戏右上方显示玩家目前拥有的STEEM币数量；其数量增长快慢和玩家发post的数量、以及followers的增长快慢有关系；前提条件是至少发布一个帖子的情况下，才从0开始增长 Top right of the 
 * 游戏上方中央显示在“登录场景”中玩家输入的用户名，前面加一个“@”符号
 * followers表示有多少个粉丝subscribe了自己；其数量的增长快慢和玩家点击“Type/Post”按钮的速度有关系；点击的快，增长的快；前提条件是至少发布一个帖子的情况下，才从0开始增长
 * posts表示已经发布的帖子的数量；只有一篇帖子写完并且通过点击“Post”按钮正式发布了，才增长一篇
